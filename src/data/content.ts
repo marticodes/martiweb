@@ -1,285 +1,521 @@
-export interface Paper {
+// All of the content for Martina Di Paola's portfolio, in one place.
+// Edit the values here and the site updates; nothing else needs to change.
+
+/* ------------------------------------------------------------------ */
+/* Types                                                               */
+/* ------------------------------------------------------------------ */
+
+export type PublicationStatus = "published" | "in press" | "in submission" | "preprint";
+
+export interface Publication {
+  slug: string;
   title: string;
+  /** Author names as they appear in the paper. A trailing * marks equal contribution. */
+  authors: string[];
   venue: string;
-  year: number;
-  authors: string;
-  doi?: string;
+  year?: number;
+  status: PublicationStatus;
   url?: string;
+}
+
+export interface Highlight {
+  text: string;
+  /** Optional sub-period, for roles that changed focus over time. */
+  period?: string;
+}
+
+export interface ExperienceItem {
+  slug: string;
+  role: string;
+  organization: string;
+  /** Lab or department inside the organization. */
+  unit?: string;
+  location?: string;
+  period: string;
+  highlights: Highlight[];
+}
+
+export interface EducationItem {
+  slug: string;
+  degree: string;
+  institution: string;
+  location: string;
+  period: string;
+  details: string[];
+}
+
+export interface TeachingItem {
+  slug: string;
+  course: string;
+  institution: string;
+  term: string;
+  description: string;
 }
 
 export interface Project {
   slug: string;
   title: string;
   subtitle: string;
-  tagline: string;
-  season: string;
-  year: number;
+  description: string[];
+  tech: string[];
+  links: { label: string; url: string }[];
+}
+
+export interface Involvement {
+  slug: string;
+  role: string;
+  organization: string;
+  location?: string;
+  period: string;
+  description: string;
+}
+
+export interface CurrentWork {
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
   tags: string[];
-  abstract: string;
-  papers: Paper[];
-  featured: boolean;
-  color: "blush" | "butter" | "mixed";
-  imageGradient: string;
-  overview: string;
-  problem: string;
-  approach: string;
-  findings: string[];
-  impact: string;
-  methods: string[];
-  collaborators?: string[];
+  /** Shown as a small status label on the card, e.g. "In progress". */
+  status: string;
+  link?: string;
+}
+
+export interface Award {
+  title: string;
+  detail: string;
+}
+
+export interface Certificate {
+  title: string;
+  issuer: string;
+  credentialId?: string;
+  url?: string;
 }
 
 export interface NewsItem {
-  date: string;
+  date: string; // YYYY-MM-DD
   title: string;
   description: string;
   type: "publication" | "talk" | "award" | "press" | "update";
   link?: string;
 }
 
-export const siteConfig = {
-  name: "Marteen",
-  fullName: "Marteen [Your Last Name]",
-  title: "HCI Researcher",
-  tagline: "Designing futures at the intersection of human experience & technology",
-  email: "hello@example.com",
-  affiliation: "PhD Candidate · Human-Computer Interaction",
-  institution: "[Your University / Lab Name]",
-  location: "[City, Country]",
-  social: {
-    scholar: "https://scholar.google.com",
-    twitter: "https://twitter.com",
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
-  },
-  bio: `I study how people experience, feel, and relate to technology — not as users, but as whole human beings with bodies, emotions, and aesthetic sensibilities. My research sits at the crossroads of Human-Computer Interaction, design, and the sensory world we inhabit.
+/* ------------------------------------------------------------------ */
+/* Site                                                                */
+/* ------------------------------------------------------------------ */
 
-Drawing from fashion's attention to materiality, gesture, and identity, I bring an unconventional lens to HCI: one that treats interfaces as garments we wear, environments as stages, and interaction as choreography.`,
+export const siteConfig = {
+  name: "Martina",
+  fullName: "Martina Di Paola",
+  title: "HCI Researcher",
+  tagline: "Research on online moderation, social platforms and AI agents",
+  email: "martinadipaola@kaist.ac.kr",
+  affiliation: "Master's Student · Human-Computer Interaction",
+  institution: "KAIST · Collaborative Social Technologies Lab",
+  location: "Daejeon, South Korea",
+  social: {
+    github: "https://github.com/marticodes",
+    linkedin: "https://www.linkedin.com/in/martina-di-paola-45b3b920b/",
+  },
+  bio: `I'm a Master's student in Computer Science at KAIST in Daejeon, South Korea, specializing in Human-Computer Interaction. I'm a graduate researcher in the Collaborative Social Technologies Lab. I completed my Bachelor's in Computer Science, with a double major in Business, Technology and Management, at KAIST in February 2026.
+
+My research looks at how we build better online social spaces, including how communities moderate themselves, how platforms are designed, and how AI agents can simulate social behavior. I've studied trust and safety tooling, built social media simulations with AI agents, and worked on a system that helps moderators create and refine rules against hate speech. Right now I'm developing a simulation that improves feed algorithms through user personalization.
+
+Outside research, I'm an Italian student in Korea who makes lifestyle videos on TikTok, mentors first-year students, and volunteers at conferences like CHI.`,
   researchAreas: [
-    "Embodied Interaction",
-    "Affective Computing",
-    "Design Research",
-    "Wearable Technology",
-    "Critical HCI",
+    "Human-Computer Interaction",
+    "Social Computing",
+    "Online Moderation",
+    "Multi-Agent Simulation",
+    "AI Agents",
   ],
 };
 
-export const projects: Project[] = [
+/* ------------------------------------------------------------------ */
+/* Publications                                                        */
+/* ------------------------------------------------------------------ */
+
+export const publications: Publication[] = [
   {
-    slug: "somatic-interfaces",
-    title: "Somatic Interfaces",
-    subtitle: "When the body becomes the interface",
-    tagline: "Reimagining touch and gesture through fashion-inspired embodied design",
-    season: "FW",
+    slug: "trust-and-safety-tooling",
+    title: "Trust and Safety Tooling as a User Experience Challenge",
+    authors: ["Seering, J.", "Padmakumar, B.", "Di Paola, M."],
+    venue:
+      "Trust, Safety, and the Internet We Share: Multistakeholder Insights. Taylor and Francis",
     year: 2025,
-    tags: ["Embodied HCI", "Wearables", "Gesture"],
-    abstract:
-      "Exploring how garment-like interfaces can extend bodily expression in digital spaces, bridging fashion design principles with interactive technology.",
-    featured: true,
-    color: "blush",
-    imageGradient: "from-blush-200 via-blush-100 to-butter-100",
-    overview:
-      "Somatic Interfaces investigates how we might design technology that feels as natural as clothing — responsive to breath, posture, and micro-gestures. This project asks: what if our devices didn't demand attention, but danced with our bodies instead?",
-    problem:
-      "Current interfaces treat the body as an input device — a finger on glass, a voice in air. They ignore the rich vocabulary of embodied expression that fashion has cultivated for centuries: drape, tension, flow, constraint, reveal.",
-    approach:
-      "We conducted a 12-month design ethnography with fashion designers and movement practitioners, followed by three iterative prototyping cycles. Our somatic probe kit — soft sensors woven into fabric swatches — allowed participants to sketch interactions through material play rather than wireframes.",
-    findings: [
-      "Garment-inspired affordances (drape, fold, cinch) map naturally to digital control metaphors",
-      "Participants expressed 3× more nuanced emotional states through embodied interfaces vs. touchscreen",
-      "The 'fit' metaphor — too tight, just right, flowing — resonated across all demographic groups",
+    status: "in press",
+    url: "https://joseph.seering.org/papers/Seering_etal_TS_tooling_TSF%20Chapter_Rev2.pdf",
+  },
+  {
+    slug: "back-to-basics",
+    title:
+      "Back to BaSICS: A Framework for Mapping the Design Space of User-Facing Social Media Moderation Tools",
+    // * marks equal contribution
+    authors: ["Padmakumar, B.*", "Di Paola, M.*", "Seering, J."],
+    venue: "In submission",
+    status: "in submission",
+  },
+  {
+    slug: "metaphor-driven-design",
+    title:
+      "Prototyping Digital Social Spaces through Metaphor-Driven Design: Translating Spatial Concepts into an Interactive Social Simulation",
+    authors: [
+      "Hong, Y.",
+      "Di Paola, M.",
+      "Padmakumar, B.",
+      "Lee, H. J.",
+      "Shafiq, M.",
+      "Seering, J.",
     ],
-    impact:
-      "Published at CHI 2025. Framework adopted by two design studios for wearable prototyping. Featured in ACM Interactions magazine.",
-    methods: ["Design Ethnography", "Somatic Probes", "Participatory Design", "Field Study"],
-    collaborators: ["Dr. Jane Smith", "Studio Kinetic"],
-    papers: [
+    venue: "arXiv preprint",
+    year: 2025,
+    status: "preprint",
+    url: "https://arxiv.org/abs/2510.02759",
+  },
+  {
+    slug: "inject-fork-compare",
+    title:
+      "Inject, Fork, Compare: Defining an Interaction Vocabulary for Multi-Agent Simulation Platforms",
+    authors: ["Lee, H. J.", "Di Paola, M.", "Hong, Y. J.", "Nguyen, Q.-H.", "Seering, J."],
+    venue: "arXiv preprint",
+    year: 2025,
+    status: "preprint",
+    url: "https://arxiv.org/abs/2509.13712",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Experience                                                          */
+/* ------------------------------------------------------------------ */
+
+export const experience: ExperienceItem[] = [
+  {
+    slug: "graduate-researcher-cstl",
+    role: "Graduate Researcher",
+    organization: "KAIST",
+    unit: "Collaborative Social Technologies Lab",
+    location: "Daejeon, South Korea",
+    period: "Aug 2026 – Present",
+    highlights: [
       {
-        title: "Somatic Interfaces: Designing Technology That Moves With the Body",
-        venue: "CHI",
-        year: 2025,
-        authors: "M. [Last Name], J. Smith, A. Chen",
-        doi: "10.1145/example",
-        url: "#",
+        text: "Developing a social media simulation to improve feed algorithms through user personalization.",
       },
     ],
   },
   {
-    slug: "affective-wearables",
-    title: "Affective Wearables",
-    subtitle: "Emotion, expressed through what we wear",
-    tagline: "Soft technologies for communicating inner states in social contexts",
-    season: "SS",
-    year: 2024,
-    tags: ["Affective Computing", "Social Computing", "Textiles"],
-    abstract:
-      "A study of wearable devices that externalize emotional states through color, texture, and light — inspired by mood rings reimagined for the 21st century.",
-    featured: true,
-    color: "butter",
-    imageGradient: "from-butter-200 via-butter-100 to-blush-100",
-    overview:
-      "Affective Wearables explores whether technology embedded in clothing can help people navigate social emotional labor — the invisible work of managing how we appear to others. We designed a collection of three garments that shift appearance based on biometric and self-reported emotional data.",
-    problem:
-      "People constantly perform emotional regulation in social settings, often at significant cognitive cost. Existing affective technology focuses on quantification (heart rate, skin conductance) rather than expression and agency.",
-    approach:
-      "Mixed-methods study with 24 participants over 6 weeks of daily wear. Garments used thermochromic inks, embedded LEDs, and shape-memory alloys. We combined experience sampling with semi-structured interviews and auto-ethnographic diaries.",
-    findings: [
-      "Participants reported feeling 'seen' without having to verbally explain their emotional state",
-      "Ambiguity in expression (soft gradients vs. binary states) was preferred 4:1",
-      "Social contexts mattered enormously — workplace vs. intimate settings required different designs",
-    ],
-    impact:
-      "Best Paper Honorable Mention at UbiComp 2024. Prototype collection exhibited at Design Week. Open-source textile sensor library released.",
-    methods: ["Longitudinal Field Study", "Experience Sampling", "Critical Design", "Auto-ethnography"],
-    papers: [
+    slug: "research-intern-cstl",
+    role: "Research Intern",
+    organization: "KAIST",
+    unit: "Collaborative Social Technologies Lab",
+    location: "Daejeon, South Korea",
+    period: "Sep 2023 – Dec 2025",
+    highlights: [
       {
-        title: "Wearing Your Heart: Affective Expression Through Responsive Textiles",
-        venue: "UbiComp",
-        year: 2024,
-        authors: "M. [Last Name], R. Patel, L. Kim",
-        doi: "10.1145/example2",
-        url: "#",
+        period: "Sep 2023 – Sep 2024",
+        text: "Researched online social platforms and moderation tools, identifying gaps in moderation practices and giving platforms insights to strengthen community management and support moderators. This led to a book chapter and a co-authored framework paper.",
       },
       {
-        title: "The Social Life of Emotional Garments: A Six-Week Field Study",
-        venue: "DIS",
-        year: 2024,
-        authors: "M. [Last Name], R. Patel",
-        url: "#",
+        period: "Oct 2024 – Aug 2025",
+        text: "Developed a social media simulation with AI agents, responsible for the user interface and the LLM pipeline that models user interactions.",
+      },
+      {
+        period: "Sep 2025 – Dec 2025",
+        text: "Built a hate speech database generation system to help moderators create and refine rule-based moderation approaches.",
       },
     ],
   },
   {
-    slug: "critical-couture",
-    title: "Critical Couture",
-    subtitle: "Fashion as a lens for critiquing technology",
-    tagline: "Speculative garments that question who technology is designed for",
-    season: "FW",
-    year: 2023,
-    tags: ["Critical Design", "Speculative HCI", "Equity"],
-    abstract:
-      "A collection of speculative fashion pieces that make visible the hidden politics of consumer technology — from planned obsolescence to surveillance capitalism.",
-    featured: true,
-    color: "mixed",
-    imageGradient: "from-blush-300 via-butter-200 to-blush-200",
-    overview:
-      "Critical Couture uses the runway as a research site. Each garment in this collection embodies a critique of contemporary technology culture — a dress that unravels as its embedded chips become obsolete, a jacket that displays the data brokers tracking you.",
-    problem:
-      "HCI critique often lives in academic papers that never reach the public. Fashion, by contrast, commands cultural attention and makes abstract politics viscerally felt on the body.",
-    approach:
-      "Research-through-design with three fashion collaborators. We ran a public runway show followed by participatory critique sessions with 80 attendees. Analysis combined thematic coding of audience responses with designer reflection journals.",
-    findings: [
-      "Material critique (wearing the argument) generated deeper engagement than panel discussions",
-      "Audience members with no HCI background articulated sophisticated systemic critiques",
-      "The runway format created a 'memorable event' that sustained conversation for weeks",
-    ],
-    impact:
-      "Exhibited at Ars Electronica and MoMA PS1. Cited in 40+ papers on research-through-design. Featured in Wired and The Verge.",
-    methods: ["Research-through-Design", "Speculative Design", "Public Exhibition", "Participatory Critique"],
-    collaborators: ["Atelier Speculative", "Fashion Futures Lab"],
-    papers: [
+    slug: "research-intern-social-computing",
+    role: "Research Intern",
+    organization: "KAIST",
+    unit: "Social Computing Lab",
+    location: "Daejeon, South Korea",
+    period: "Jul 2025 – Sep 2025",
+    highlights: [
       {
-        title: "Critical Couture: Fashion as Method in HCI Research",
-        venue: "CHI",
-        year: 2023,
-        authors: "M. [Last Name], S. Okafor, T. Berg",
-        doi: "10.1145/example3",
-        url: "#",
+        text: "Researched how AI can fit into workers' daily tasks, and how digital agents can raise productivity and reduce routine workload. Contributed to the design of an AI agent concept for task management, decision-making and workplace efficiency.",
       },
     ],
   },
   {
-    slug: "haptic-textures",
-    title: "Haptic Textures",
-    subtitle: "The feel of digital touch",
-    tagline: "Mapping textile haptics to virtual environments for accessibility",
-    season: "SS",
-    year: 2023,
-    tags: ["Haptics", "Accessibility", "VR"],
-    abstract:
-      "Investigating how physical textile textures can inform haptic feedback design for blind and low-vision users navigating virtual spaces.",
-    featured: false,
-    color: "butter",
-    imageGradient: "from-butter-300 via-blush-100 to-butter-100",
-    overview:
-      "Haptic Textures bridges the tactile world of textiles with virtual reality, creating a library of haptic patterns inspired by fabric weaves, knits, and finishes — designed with and for blind and low-vision co-designers.",
-    problem:
-      "VR environments are overwhelmingly visual. Haptic feedback in consumer devices reduces touch to buzzes and taps, losing the rich textural language that blind communities navigate daily.",
-    approach:
-      "Co-design workshops with 15 blind and low-vision participants. We created a physical texture library of 40 fabric samples, mapped each to haptic actuator patterns, and tested in VR navigation tasks.",
-    findings: [
-      "Woven textures (grid patterns) improved spatial orientation accuracy by 34%",
-      "Participants preferred metaphorical mappings (silk = smooth path) over literal ones",
-      "Co-designed textures outperformed designer-only patterns in usability tests",
-    ],
-    impact:
-      "Open haptic texture library with 40 patterns. Adopted by two VR accessibility teams. Paper at ASSETS 2023.",
-    methods: ["Co-design", "Accessibility Research", "Comparative Usability Study"],
-    papers: [
+    slug: "nus-young-fellowship",
+    role: "NUS Young Fellowship Program",
+    organization: "National University of Singapore",
+    location: "Singapore (hybrid)",
+    period: "Jun 2024 – Jul 2024",
+    highlights: [
       {
-        title: "Haptic Textures: A Co-Designed Library for Tactile Virtual Navigation",
-        venue: "ASSETS",
-        year: 2023,
-        authors: "M. [Last Name], D. Williams, K. Okonkwo",
-        url: "#",
+        text: "Analyzed the use of AI in HCI user testing and precision medicine, and improved the use of AI in PhD research.",
       },
     ],
   },
 ];
 
-export const newsItems: NewsItem[] = [
+/* ------------------------------------------------------------------ */
+/* Education                                                           */
+/* ------------------------------------------------------------------ */
+
+export const education: EducationItem[] = [
   {
-    date: "2025-04-15",
-    title: "Somatic Interfaces accepted to CHI 2025",
-    description:
-      "Our paper on embodied, fashion-inspired interfaces will be presented in Yokohama, Japan. Honored to share this work with the HCI community.",
-    type: "publication",
-    link: "#",
+    slug: "kaist-masters",
+    degree: "Master in Computer Science (track: Human-Computer Interaction)",
+    institution: "KAIST, Korea Advanced Institute of Science and Technology",
+    location: "Daejeon, South Korea",
+    period: "Aug 2026 – Present",
+    details: [
+      "Member of the Graduate Student Council and of the Volunteering Club.",
+      "Participant and organizer of the 1st KAI-MUN.",
+    ],
   },
   {
-    date: "2025-03-02",
-    title: "Invited talk at Fashion × Tech Symposium, Milan",
+    slug: "kaist-bachelors",
+    degree: "Bachelor in Computer Science, double major in Business, Technology and Management",
+    institution: "KAIST, Korea Advanced Institute of Science and Technology",
+    location: "Daejeon, South Korea",
+    period: "Aug 2021 – Feb 2026",
+    details: [
+      "President of Freshmen class 27.",
+      "Member of KAIST International House.",
+      "Student assistant in the International Office and the Facilities Management Office.",
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Teaching                                                            */
+/* ------------------------------------------------------------------ */
+
+export const teaching: TeachingItem[] = [
+  {
+    slug: "hss062-drive-to-survive",
+    course: "HSS062 Humanity & Leadership III: Drive to Survive (Formula for Life)",
+    institution: "KAIST",
+    term: "Fall 2024",
     description:
-      "Speaking on 'The Body as Interface' — exploring parallels between runway choreography and interaction design.",
+      "Co-taught a freshman humanities course on leadership that uses Formula 1 and motorsport strategy to study decision-making, teamwork and real-life problem solving.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Projects                                                            */
+/* ------------------------------------------------------------------ */
+
+export const projects: Project[] = [
+  {
+    slug: "dropapp",
+    title: "DropApp",
+    subtitle: "A student marketplace",
+    description: [
+      "Built a mobile app where students share, rent and exchange items using a coin-based system.",
+      "Implemented the SQL backend with Google Cloud integration for secure, real-time transactions, and led the UI design.",
+    ],
+    tech: ["Flutter", "SQL", "Google Cloud"],
+    links: [{ label: "GitHub", url: "https://github.com/marticodes/DropApp" }],
+  },
+  {
+    slug: "interactiveai",
+    title: "InteractiveAI",
+    subtitle: "A startup concept for active learning",
+    description: [
+      "Designed a startup concept that turns research papers into interactive video learning experiences.",
+      "Ran surveys and market research to validate user needs, and wrote a business report with market analysis, competition review and a go-to-market strategy.",
+    ],
+    tech: ["Market research", "Business strategy"],
+    links: [
+      {
+        label: "Report",
+        url: "https://drive.google.com/file/d/1NHRN3hU8iKPqXx8DOImZOCYTH7jEXm3E/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    slug: "optimizing-dialogue-systems",
+    title: "Optimizing Dialogue Systems",
+    subtitle: "Clustering and quality-aware training",
+    description: [
+      "Improved answer quality by analyzing dialogue patterns and evaluating clustering methods.",
+    ],
+    tech: ["Python", "HuggingFace", "Transformers"],
+    links: [
+      {
+        label: "Report",
+        url: "https://drive.google.com/file/d/1wNn86ZiVzhseic2eUTPm3TkkARgGBgXT/view?usp=sharing",
+      },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Currently working on (placeholders: edit freely)                    */
+/* ------------------------------------------------------------------ */
+
+export const currentWork: CurrentWork[] = [
+  {
+    slug: "current-1",
+    title: "Feed algorithm simulation",
+    subtitle: "Placeholder title",
+    description:
+      "Replace this with one or two sentences about what you are building and why it matters.",
+    tags: ["AI agents", "Simulation"],
+    status: "In progress",
+  },
+  {
+    slug: "current-2",
+    title: "Moderation tooling",
+    subtitle: "Placeholder title",
+    description:
+      "Replace this with one or two sentences about the question you are exploring right now.",
+    tags: ["Moderation", "HCI"],
+    status: "In progress",
+  },
+  {
+    slug: "current-3",
+    title: "Another project",
+    subtitle: "Placeholder title",
+    description:
+      "Replace this with a short description of something else on your desk.",
+    tags: ["Research"],
+    status: "Starting soon",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Extra-curricular and volunteering                                   */
+/* ------------------------------------------------------------------ */
+
+export const involvement: Involvement[] = [
+  {
+    slug: "igsc",
+    role: "Member of IGSC (International Graduate Student Council)",
+    organization: "KAIST Graduate Student Council",
+    location: "Daejeon, South Korea",
+    period: "Sep 2026 – Present",
+    description: "Member of the International branch of the Graduate Student Council, working on Event and PR.",
+  },
+  {
+    slug: "tiktok",
+    role: "Social Media Content Creator",
+    organization: "TikTok",
+    location: "Online",
+    period: "May 2016 – Present",
+    description:
+      "Create lifestyle videos as an Italian student in Korea, with an audience of 50k followers and 2.4M likes.",
+  },
+  {
+    slug: "freshman-mentor",
+    role: "Freshman Student Mentor",
+    organization: "KAIST",
+    location: "Daejeon, South Korea",
+    period: "Fall 2024, Fall 2025",
+    description:
+      "Mentored first-year students to support their academic transition and adaptation to life in Korea.",
+  },
+  {
+    slug: "chi-volunteer",
+    role: "CHI Student Volunteer",
+    organization: "ACM CHI",
+    location: "Yokohama, Japan",
+    period: "Apr 2025 – May 2025",
+    description: "Assisted with workshop coordination, paper sessions and attendee support.",
+  },
+  {
+    slug: "uclg-ambassador",
+    role: "Ambassador",
+    organization: "United Cities and Local Governments (UCLG)",
+    location: "Daejeon Convention Center, Daejeon, South Korea",
+    period: "Jun 2022 – Oct 2022",
+    description:
+      "Managed the team during convention activities, promoting the event via social networks and offline.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Awards and certificates                                             */
+/* ------------------------------------------------------------------ */
+
+export const awards: Award[] = [
+  {
+    title: "KAIST Undergraduate Scholarship",
+    detail: "Full tuition fee and a 16,800,000 KRW stipend (11,430 USD).",
+  },
+  {
+    title: "KAIST Color Your Year Project Award",
+    detail: "Second Prize (Question Track) for a first-year self-directed research project.",
+  },
+];
+
+export const certificates: Certificate[] = [
+  {
+    title: "SBR - Investigator/Researcher Credential",
+    issuer: "CITI Program",
+    credentialId: "60344472",
+    url: "https://www.citiprogram.org/verify/?w6250484e-e51a-44cd-b621-ca1683f2e6ab-60344472",
+  },
+  {
+    title: "Introduction to Front-End Development Credential",
+    issuer: "Meta",
+    url: "https://coursera.org/verify/FFVKU4P2CYF3",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Skills                                                              */
+/* ------------------------------------------------------------------ */
+
+export const skills = {
+  programming: ["Python", "JavaScript", "Flutter", "SQL", "HTML/CSS"],
+  techStack: ["Firebase/Firestore", "Postman", "Git", "GCS", "Docker"],
+  designAndTools: ["Figma", "Illustrator", "Photoshop", "After Effects"],
+  languages: [
+    { name: "Italian", level: "Native" },
+    { name: "English", level: "Fluent" },
+    { name: "Korean", level: "Intermediate" },
+    { name: "Dutch" },
+    { name: "French" },
+  ],
+};
+
+/* ------------------------------------------------------------------ */
+/* News (empty for now; add items here and they show up newest first)  */
+/* ------------------------------------------------------------------ */
+
+export const newsItems: NewsItem[] = [
+  // PLACEHOLDERS: replace with your real upcoming events.
+  {
+    date: "2026-12-10",
+    title: "Upcoming talk: replace me",
+    description:
+      "A short line about what you will present, where, and who it is for.",
     type: "talk",
   },
   {
-    date: "2025-01-20",
-    title: "Best Paper Honorable Mention — UbiComp 2024",
+    date: "2026-11-30",
+    title: "Paper submission: replace me",
     description:
-      "Affective Wearables recognized for contribution to social computing and design research.",
-    type: "award",
-    link: "#",
+      "Something you are submitting or finishing soon. Add a link if there is one.",
+    type: "publication",
   },
   {
-    date: "2024-11-08",
-    title: "Critical Couture featured in Wired",
-    description:
-      "'The most provocative tech critique we've seen on a runway' — coverage of our speculative fashion collection.",
-    type: "press",
-    link: "#",
-  },
-  {
-    date: "2024-09-12",
-    title: "Started visiting researcher position at MIT Media Lab",
-    description:
-      "Joining the Responsive Environments group for a six-month fellowship focused on soft robotics and embodied interaction.",
+    date: "2026-11-15",
+    title: "News item: replace me",
+    description: "Awards, press, new roles, anything worth announcing.",
     type: "update",
-  },
-  {
-    date: "2024-06-01",
-    title: "Open-sourced Haptic Textures library",
-    description:
-      "40 co-designed haptic patterns now available for researchers and developers building accessible VR experiences.",
-    type: "update",
-    link: "#",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Helpers                                                             */
+/* ------------------------------------------------------------------ */
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-export function getFeaturedProjects(): Project[] {
-  return projects.filter((p) => p.featured);
+export function getPublication(slug: string): Publication | undefined {
+  return publications.find((p) => p.slug === slug);
+}
+
+export function getSortedNews(): NewsItem[] {
+  return [...newsItems].sort((a, b) => b.date.localeCompare(a.date));
 }

@@ -9,7 +9,7 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="mt-4 font-body text-ink-muted">
-          This page seems to have walked off the runway.
+          This page does not exist.
         </p>
         <Link
           href="/"

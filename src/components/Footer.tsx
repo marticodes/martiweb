@@ -56,7 +56,7 @@ export function Footer() {
                   href="/"
                   className="font-body text-sm text-ink-muted transition-colors hover:text-accent"
                 >
-                  Research
+                  Home
                 </Link>
               </li>
               <li>
@@ -76,7 +76,7 @@ export function Footer() {
             © {year} {siteConfig.fullName}. Crafted with curiosity.
           </p>
           <p className="font-body text-xs italic text-ink-light">
-            Research × Fashion × Human Experience
+            {siteConfig.institution}
           </p>
         </div>
       </div>

@@ -27,7 +27,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.fullName} — HCI Researcher`,
+  title: `${siteConfig.fullName} — ${siteConfig.title}`,
   description: siteConfig.tagline,
 };
 

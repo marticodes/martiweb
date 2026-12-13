@@ -1,14 +1,8 @@
 import { siteConfig } from "@/data/content";
 
 export function Marquee() {
-  const items = [
-    ...siteConfig.researchAreas,
-    "Human Experience",
-    "Design Research",
-    "Embodied Interaction",
-  ];
-
-  const repeated = [...items, ...items];
+  const items = siteConfig.researchAreas;
+  const repeated = [...items, ...items, ...items, ...items];
 
   return (
     <div className="overflow-hidden border-y border-blush-200 bg-butter-100/50 py-4">

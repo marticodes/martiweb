@@ -37,7 +37,7 @@ export function NewsCard({ item }: NewsCardProps) {
         <div className="flex-1">
           <div className="flex items-center gap-3">
             <span
-              className={`px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${typeColors[item.type]}`}
+              className={`px-2 py-0.5 font-mono text-xs uppercase tracking-wider ${typeColors[item.type]}`}
             >
               {typeLabels[item.type]}
             </span>
