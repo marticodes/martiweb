@@ -15,26 +15,25 @@
   --color-butter-400: #ffe699;
 
   --color-ink: #2a2428;
-  --color-ink-muted: #6b5f66;
-  --color-ink-light: #9a8f95;
-  --color-accent: #c4798e;
-  --color-accent-dark: #a85f74;
+  --color-ink-muted: #5c5057;
+  --color-ink-light: #74676e;
+  --color-accent: #9c3f5c;
+  --color-accent-dark: #7f2f49;
 
-  /* Larger type scale: everything using text-xs/sm/base/lg reads bigger */
+  /* Type scale for text-xs to text-xl */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 1rem;
+  --text-sm: 0.9375rem;
   --text-sm--line-height: 1.6;
-  --text-base: 1.125rem;
+  --text-base: 1rem;
   --text-base--line-height: 1.7;
-  --text-lg: 1.25rem;
+  --text-lg: 1.125rem;
   --text-lg--line-height: 1.7;
-  --text-xl: 1.5rem;
+  --text-xl: 1.25rem;
   --text-xl--line-height: 1.55;
 
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-body: var(--font-syne), system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), monospace;
+  --font-display: var(--font-heading), system-ui, sans-serif;
+  --font-body: var(--font-text), system-ui, sans-serif;
 }
 
 @layer base {
@@ -59,10 +58,6 @@
 
   .font-body {
     font-family: var(--font-body);
-  }
-
-  .font-mono {
-    font-family: var(--font-mono);
   }
 
   .text-balance {
@@ -155,4 +150,124 @@
 .animate-delay-500 {
   animation-delay: 0.5s;
   opacity: 0;
+}
+
+/* Homepage crowd */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes waddle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-5%);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.critter-body {
+  transform-origin: 50% 90%;
+}
+
+[data-walking="true"] .critter-body {
+  animation: waddle 0.5s ease-in-out infinite;
+}
+
+:focus-visible:not(input) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mini me */
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25%,
+  75% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  97%,
+  100% {
+    transform: scaleY(1);
+  }
+  98.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+.mini-me-arm {
+  transform-origin: 136px 172px;
+  animation: wave 0.9s ease-in-out 0.6s 3;
+}
+
+*:hover > .mini-me .mini-me-arm {
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+.mini-me-eyes {
+  transform-origin: 100px 96px;
+  animation: blink 5s linear infinite;
+}
+
+/* Tail points left at mini me on phones, and down on wider screens */
+.speech-bubble {
+  position: relative;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 3px;
+  left: -5px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+@media (min-width: 768px) {
+  .speech-bubble::after {
+    left: 50%;
+    top: auto;
+    bottom: -6px;
+    transform: translateX(-50%) rotate(45deg);
+  }
 }

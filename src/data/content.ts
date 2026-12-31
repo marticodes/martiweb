@@ -73,7 +73,7 @@ export interface Involvement {
 export interface CurrentWork {
   slug: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   description: string;
   tags: string[];
   /** Shown as a small status label on the card, e.g. "In progress". */
@@ -94,11 +94,10 @@ export interface Certificate {
 }
 
 export interface NewsItem {
-  date: string; // YYYY-MM-DD
-  title: string;
-  description: string;
-  type: "publication" | "talk" | "award" | "press" | "update";
-  link?: string;
+  /** What a homepage character says. Keep it under about 55 characters. */
+  say: string;
+  /** Optional, shown in small text, e.g. "Sep 2026". */
+  when?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -111,6 +110,11 @@ export const siteConfig = {
   title: "HCI Researcher",
   tagline: "Research on online moderation, social platforms and AI agents",
   email: "martinadipaola@kaist.ac.kr",
+  /** What mini me says on the homepage. Change it whenever you travel! */
+  currently: "Currently in Daejeon, building a feed simulation!",
+  /** The short intro at the top of the About page. */
+  shortBio:
+    "I study how online communities work, and I simulate them with AI agents to find out how to make them better. I'm also an Italian in Korea who makes lifestyle videos on TikTok.",
   affiliation: "Master's Student · Human-Computer Interaction",
   institution: "KAIST · Collaborative Social Technologies Lab",
   location: "Daejeon, South Korea",
@@ -347,37 +351,27 @@ export const projects: Project[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Currently working on (placeholders: edit freely)                    */
+/* Currently working on (shown right under the homepage intro)          */
 /* ------------------------------------------------------------------ */
 
 export const currentWork: CurrentWork[] = [
   {
-    slug: "current-1",
+    slug: "feed-simulation",
     title: "Feed algorithm simulation",
-    subtitle: "Placeholder title",
     description:
-      "Replace this with one or two sentences about what you are building and why it matters.",
+      "A simulated social network for improving feed algorithms through user personalization.",
     tags: ["AI agents", "Simulation"],
     status: "In progress",
   },
   {
-    slug: "current-2",
-    title: "Moderation tooling",
-    subtitle: "Placeholder title",
+    slug: "back-to-basics",
+    title: "Back to BaSICS",
     description:
-      "Replace this with one or two sentences about the question you are exploring right now.",
+      "A framework that maps the design space of the moderation tools people use on social media.",
     tags: ["Moderation", "HCI"],
-    status: "In progress",
+    status: "Paper in submission",
   },
-  {
-    slug: "current-3",
-    title: "Another project",
-    subtitle: "Placeholder title",
-    description:
-      "Replace this with a short description of something else on your desk.",
-    tags: ["Research"],
-    status: "Starting soon",
-  },
+  // Copy a block above to add another project.
 ];
 
 /* ------------------------------------------------------------------ */
@@ -477,31 +471,15 @@ export const skills = {
 };
 
 /* ------------------------------------------------------------------ */
-/* News (empty for now; add items here and they show up newest first)  */
+/* News: trips and special moments, told by the homepage characters.    */
+/* Newest first. Up to four show, on wider screens only. Everyday CV    */
+/* updates belong on the About page instead.                            */
 /* ------------------------------------------------------------------ */
 
-export const newsItems: NewsItem[] = [
-  // PLACEHOLDERS: replace with your real upcoming events.
-  {
-    date: "2026-12-10",
-    title: "Upcoming talk: replace me",
-    description:
-      "A short line about what you will present, where, and who it is for.",
-    type: "talk",
-  },
-  {
-    date: "2026-11-30",
-    title: "Paper submission: replace me",
-    description:
-      "Something you are submitting or finishing soon. Add a link if there is one.",
-    type: "publication",
-  },
-  {
-    date: "2026-11-15",
-    title: "News item: replace me",
-    description: "Awards, press, new roles, anything worth announcing.",
-    type: "update",
-  },
+export const news: NewsItem[] = [
+  { say: "Before this, she was at a conference in Bangkok!" },
+  { say: "Before that, she was debating at KAI-MUN" },
+  { say: "And once, she was in Yokohama for CHI", when: "Apr 2025" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -514,8 +492,4 @@ export function getProject(slug: string): Project | undefined {
 
 export function getPublication(slug: string): Publication | undefined {
   return publications.find((p) => p.slug === slug);
-}
-
-export function getSortedNews(): NewsItem[] {
-  return [...newsItems].sort((a, b) => b.date.localeCompare(a.date));
 }

@@ -36,20 +36,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         className={`relative overflow-hidden bg-gradient-to-br ${projectGradient(index)}`}
       >
         <div className="absolute inset-0 paper-texture" />
-        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-40">
+        <div className="relative mx-auto max-w-[85rem] px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-40">
           <Link
             href="/#projects"
-            className="font-body text-xs uppercase tracking-[0.2em] text-ink-muted transition-colors hover:text-accent"
+            className="font-body text-sm text-ink-muted transition-colors hover:text-accent"
           >
             ← Back to projects
           </Link>
 
           <div className="mt-12 grid gap-12 md:grid-cols-12">
             <div className="md:col-span-8">
-              <h1 className="font-display text-5xl font-light leading-[0.95] text-ink md:text-7xl lg:text-8xl">
+              <h1 className="font-display text-5xl font-semibold tracking-tight leading-[0.95] text-ink md:text-7xl lg:text-8xl">
                 {project.title}
               </h1>
-              <p className="mt-4 font-display text-xl italic text-ink-muted md:text-2xl">
+              <p className="mt-4 font-display text-xl text-ink-muted md:text-2xl">
                 {project.subtitle}
               </p>
             </div>
@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {project.tech.map((tag) => (
                   <span
                     key={tag}
-                    className="border border-ink/10 bg-white/40 px-3 py-1 font-mono text-xs uppercase tracking-wider text-ink-muted backdrop-blur-sm"
+                    className="rounded-full border border-ink/10 bg-white/40 px-3 py-1 font-body text-sm text-ink-muted backdrop-blur-sm"
                   >
                     {tag}
                   </span>
@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-16 md:grid-cols-12">
             <div className="md:col-span-4">
-              <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
+              <p className="font-body text-sm text-accent">
                 Overview
               </p>
             </div>
@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-body text-xs uppercase tracking-[0.15em] text-accent transition-all hover:tracking-[0.25em]"
+                      className="font-body text-sm text-accent transition-all hover:underline"
                     >
                       {link.label} ↗
                     </a>
@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <Link
             href="/#projects"
-            className="font-body text-xs uppercase tracking-[0.2em] text-ink-muted transition-colors hover:text-accent"
+            className="font-body text-sm text-ink-muted transition-colors hover:text-accent"
           >
             ← All projects
           </Link>
@@ -120,10 +120,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               href={`/projects/${nextProject.slug}`}
               className="text-right transition-colors hover:text-accent"
             >
-              <span className="font-body text-xs uppercase tracking-[0.2em] text-ink-light">
+              <span className="font-body text-sm text-ink-light">
                 Next project
               </span>
-              <p className="mt-1 font-display text-xl font-light text-ink">
+              <p className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">
                 {nextProject.title} →
               </p>
             </Link>

@@ -1,12 +1,13 @@
-import Link from "next/link";
-import { NewsCard } from "@/components/NewsCard";
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { Critter, critterLooks } from "@/components/Critter";
 import {
   awards,
   certificates,
   education,
   experience,
-  getSortedNews,
   involvement,
+  publications,
   siteConfig,
   skills,
   teaching,
@@ -17,346 +18,191 @@ export const metadata = {
   description: `Learn more about ${siteConfig.fullName}, ${siteConfig.title}.`,
 };
 
-const skillGroups = [
-  { label: "Programming", items: skills.programming },
-  { label: "Tech stack", items: skills.techStack },
-  { label: "Design and tools", items: skills.designAndTools },
+const heading =
+  "font-display text-3xl font-semibold leading-none tracking-tight text-ink md:text-4xl";
+
+const stats = [
+  { value: String(publications.length), label: "papers and chapters" },
+  { value: "50k", label: "TikTok followers" },
+  { value: String(skills.languages.length), label: "languages" },
 ];
 
-export default function AboutPage() {
-  const news = getSortedNews();
+const toolGroups = [
+  { label: "I code with", items: [...skills.programming, ...skills.techStack] },
+  { label: "I design with", items: skills.designAndTools },
+];
 
+const cardColors = [
+  "bg-butter-400",
+  "bg-blush-300",
+  "bg-blush-400",
+  "bg-butter-300",
+  "bg-blush-200",
+];
+
+/** One line that opens to show the details. */
+function Entry({
+  title,
+  place,
+  period,
+  children,
+}: {
+  title: string;
+  place: string;
+  period: string;
+  children: ReactNode;
+}) {
+  return (
+    <details className="group rounded-3xl bg-white open:pb-6">
+      <summary className="flex cursor-pointer list-none items-center gap-4 rounded-3xl p-5 md:px-7 [&::-webkit-details-marker]:hidden">
+        <div className="min-w-0 flex-1">
+          <h3 className="font-display text-xl font-semibold leading-tight tracking-tight text-ink">
+            {title}
+          </h3>
+          <p className="mt-1 font-body text-sm text-ink-muted">
+            {place}
+            <span className="block md:hidden">{period}</span>
+          </p>
+        </div>
+        <span className="hidden shrink-0 font-body text-sm text-ink-muted md:block">{period}</span>
+        <span
+          aria-hidden="true"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blush-200 font-body text-xl leading-none text-accent transition-transform group-open:rotate-45"
+        >
+          +
+        </span>
+      </summary>
+      <div className="max-w-2xl space-y-3 px-5 font-body text-sm text-ink-muted md:px-7">
+        {children}
+      </div>
+    </details>
+  );
+}
+
+export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden editorial-gradient">
-        <div className="absolute inset-0 paper-texture" />
-        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-40">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-            About
-          </p>
-          <h1 className="mt-6 font-display text-5xl font-light leading-[0.95] text-ink md:text-7xl lg:text-8xl">
-            The person behind
-            <br />
-            the <em className="text-accent">research</em>
-          </h1>
+      <section className="bg-[linear-gradient(160deg,var(--color-blush-300)_0%,var(--color-blush-200)_45%,var(--color-butter-300)_100%)] px-6 pb-12 pt-24 md:px-10 md:pb-14 md:pt-28">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 text-center md:flex-row md:gap-14 md:text-left">
+          <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full border-[6px] border-white md:h-52 md:w-52">
+            {/* Zoomed in on the face and the plush */}
+            <Image
+              src="/20260215_150454.jpg"
+              alt="Martina in a graduation gown at KAIST, holding up a plush mascot"
+              fill
+              priority
+              sizes="300px"
+              className="origin-[46%_52%] scale-[1.35] object-cover object-[50%_96%]"
+            />
+          </div>
+          <div>
+            <h1 className="text-balance font-display text-4xl font-bold leading-none tracking-tight text-ink md:text-5xl">
+              The person behind the research
+            </h1>
+            <p className="mt-4 max-w-xl font-body text-base text-ink md:text-lg">
+              {siteConfig.shortBio}
+            </p>
+            <dl className="mt-6 flex justify-center gap-7 md:justify-start md:gap-10">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse justify-end">
+                  <dt className="font-body text-sm leading-tight text-ink">{stat.label}</dt>
+                  <dd className="font-display text-3xl font-bold leading-tight text-ink">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
-      <section className="px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-16 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <div className="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-blush-200 via-butter-100 to-blush-100">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <p className="font-display text-6xl font-light text-blush-400/60">
-                      {siteConfig.name.charAt(0)}
-                    </p>
-                    <p className="mt-2 font-mono text-xs uppercase tracking-wider text-ink-light">
-                      Your photo here
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute inset-0 paper-texture" />
-              </div>
-
-              <div className="mt-8 border border-blush-300 bg-white/60 p-6 backdrop-blur-sm">
-                <p className="font-body text-xs uppercase tracking-[0.25em] text-accent">
-                  Curriculum vitae
-                </p>
-                <p className="mt-3 font-body text-sm text-ink-muted">
-                  Education, research, teaching, and service, collected from the
-                  same source as this page.
-                </p>
-                <a
-                  href="/cv.md"
-                  download
-                  className="mt-5 flex w-full items-center justify-center gap-2 bg-ink px-6 py-3 font-body text-xs uppercase tracking-[0.2em] text-white transition-all hover:bg-accent"
-                >
-                  Download CV
-                </a>
-              </div>
-            </div>
-
-            <div className="md:col-span-7 md:col-start-6">
-              <h2 className="font-display text-3xl font-light text-ink md:text-4xl">
-                {siteConfig.fullName}
-              </h2>
-              <p className="mt-2 font-body text-sm uppercase tracking-[0.15em] text-accent">
-                {siteConfig.affiliation}
-              </p>
-              <p className="mt-1 font-body text-sm text-ink-light">
-                {siteConfig.institution} · {siteConfig.location}
-              </p>
-
-              <div className="mt-10 space-y-6">
-                {siteConfig.bio.split("\n\n").map((paragraph) => (
-                  <p
-                    key={paragraph.slice(0, 40)}
-                    className="font-body text-base leading-relaxed text-ink-muted md:text-lg"
-                  >
-                    {paragraph}
+      <section className="px-6 py-14 md:px-10 md:py-18">
+        <div className="mx-auto max-w-5xl">
+          <h2 className={heading}>My path so far</h2>
+          <div className="mt-8 space-y-3">
+            {experience.map((item) => (
+              <Entry
+                key={item.slug}
+                title={item.role}
+                place={item.unit ?? item.organization}
+                period={item.period}
+              >
+                {item.highlights.map((highlight) => (
+                  <p key={highlight.text}>
+                    {highlight.period && (
+                      <span className="block font-semibold text-accent">{highlight.period}</span>
+                    )}
+                    {highlight.text}
                   </p>
                 ))}
-              </div>
-
-              <div className="mt-12">
-                <p className="font-body text-xs uppercase tracking-[0.3em] text-ink-light">
-                  Research areas
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {siteConfig.researchAreas.map((area) => (
-                    <span
-                      key={area}
-                      className="border border-blush-300 px-4 py-2 font-body text-xs text-ink-muted"
-                    >
-                      {area}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-12 border-t border-blush-200 pt-8">
-                <p className="font-body text-xs uppercase tracking-[0.3em] text-ink-light">
-                  Get in touch
-                </p>
-                <div className="mt-4 flex flex-wrap gap-6">
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="font-body text-sm text-ink-muted transition-colors hover:text-accent"
-                  >
-                    {siteConfig.email}
-                  </a>
-                  {Object.entries(siteConfig.social).map(([key, url]) => (
-                    <a
-                      key={key}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-body text-sm capitalize text-ink-muted transition-colors hover:text-accent"
-                    >
-                      {key} ↗
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-blush-100/40 px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-            Education
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-light text-ink md:text-5xl">
-            Studies
-          </h2>
-          <div className="mt-12 space-y-10">
-            {education.map((item) => (
-              <article key={item.slug} className="border-t border-blush-200 pt-8">
-                <div className="grid gap-4 md:grid-cols-12">
-                  <p className="font-mono text-xs text-ink-light md:col-span-3">
-                    {item.period}
-                  </p>
-                  <div className="md:col-span-9">
-                    <h3 className="font-display text-2xl font-light text-ink md:text-3xl">
-                      {item.degree}
-                    </h3>
-                    <p className="mt-2 font-body text-sm text-ink-muted">
-                      {item.institution} · {item.location}
-                    </p>
-                    <ul className="mt-4 space-y-2">
-                      {item.details.map((detail) => (
-                        <li
-                          key={detail}
-                          className="font-body text-sm leading-relaxed text-ink-muted"
-                        >
-                          {detail}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </article>
+              </Entry>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-            Experience
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-light text-ink md:text-5xl">
-            Research roles
-          </h2>
-          <div className="mt-12 space-y-12">
-            {experience.map((item) => (
-              <article key={item.slug} className="border-t border-blush-200 pt-8">
-                <div className="grid gap-4 md:grid-cols-12">
-                  <p className="font-mono text-xs text-ink-light md:col-span-3">
-                    {item.period}
-                  </p>
-                  <div className="md:col-span-9">
-                    <h3 className="font-display text-2xl font-light text-ink md:text-3xl">
-                      {item.role}
-                    </h3>
-                    <p className="mt-2 font-body text-sm text-ink-muted">
-                      {[item.unit, item.organization, item.location]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                    <ul className="mt-6 space-y-4">
-                      {item.highlights.map((highlight) => (
-                        <li key={highlight.text}>
-                          {highlight.period && (
-                            <p className="font-mono text-xs uppercase tracking-wider text-accent">
-                              {highlight.period}
-                            </p>
-                          )}
-                          <p className="mt-1 font-body text-sm leading-relaxed text-ink-muted">
-                            {highlight.text}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-blush-100/40 px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-            Teaching
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-light text-ink md:text-5xl">
-            Courses
-          </h2>
-          <div className="mt-12 space-y-8">
             {teaching.map((item) => (
-              <article key={item.slug} className="border border-blush-200 bg-white/60 p-8">
-                <p className="font-mono text-xs text-accent">
-                  {item.institution} · {item.term}
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-light text-ink">
-                  {item.course}
-                </h3>
-                <p className="mt-4 font-body text-sm leading-relaxed text-ink-muted">
-                  {item.description}
-                </p>
-              </article>
+              <Entry
+                key={item.slug}
+                title="Co-teacher"
+                place={item.course}
+                period={item.term}
+              >
+                <p>{item.description}</p>
+              </Entry>
+            ))}
+            {education.map((item) => (
+              <Entry
+                key={item.slug}
+                title={item.degree}
+                place={item.institution.split(",")[0]}
+                period={item.period}
+              >
+                {item.details.map((detail) => (
+                  <p key={detail}>{detail}</p>
+                ))}
+              </Entry>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-            Beyond the lab
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-light text-ink md:text-5xl">
-            Involvement
-          </h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {involvement.map((item) => (
-              <article key={item.slug} className="border-t border-blush-200 pt-6">
-                <p className="font-mono text-xs text-ink-light">{item.period}</p>
-                <h3 className="mt-2 font-display text-2xl font-light text-ink">
+      <section className="bg-blush-200 px-6 py-14 md:px-10 md:py-18">
+        <div className="mx-auto max-w-5xl">
+          <h2 className={heading}>Beyond the lab</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-6">
+            {involvement.map((item, i) => (
+              <article
+                key={item.slug}
+                className={`relative overflow-hidden rounded-[2rem] p-6 pb-24 ${
+                  i < 2 ? "md:col-span-3" : "md:col-span-2"
+                } ${i === 4 ? "bg-white" : cardColors[i % cardColors.length]}`}
+              >
+                <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight text-ink">
                   {item.role}
                 </h3>
-                <p className="mt-2 font-body text-sm text-ink-muted">
-                  {[item.organization, item.location].filter(Boolean).join(" · ")}
+                <p className="mt-2 font-body text-sm text-ink">{item.description}</p>
+                <p className="absolute bottom-6 left-6 max-w-[60%] font-body text-sm font-semibold text-ink">
+                  {item.period}
                 </p>
-                <p className="mt-3 font-body text-sm leading-relaxed text-ink-muted">
-                  {item.description}
-                </p>
+                <Critter
+                  look={critterLooks[[8, 1, 2, 6, 4][i % 5]]}
+                  className="absolute -bottom-7 right-5 w-20"
+                />
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="editorial-gradient px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-16 md:grid-cols-2">
-            <div>
-              <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-                Awards
-              </p>
-              <ul className="mt-8 space-y-8">
-                {awards.map((award) => (
-                  <li key={award.title}>
-                    <h3 className="font-display text-2xl font-light text-ink">
-                      {award.title}
-                    </h3>
-                    <p className="mt-2 font-body text-sm leading-relaxed text-ink-muted">
-                      {award.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-                Certificates
-              </p>
-              <ul className="mt-8 space-y-8">
-                {certificates.map((certificate) => (
-                  <li key={certificate.title}>
-                    <h3 className="font-display text-2xl font-light text-ink">
-                      {certificate.title}
-                    </h3>
-                    <p className="mt-2 font-body text-sm text-ink-muted">
-                      {certificate.issuer}
-                      {certificate.credentialId
-                        ? ` · ${certificate.credentialId}`
-                        : ""}
-                    </p>
-                    {certificate.url && (
-                      <a
-                        href={certificate.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-block font-body text-xs uppercase tracking-[0.15em] text-accent"
-                      >
-                        Verify ↗
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-            Skills
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-light text-ink md:text-5xl">
-            Tools and languages
-          </h2>
-          <div className="mt-12 grid gap-px bg-blush-200 md:grid-cols-2">
-            {skillGroups.map((group) => (
-              <div key={group.label} className="bg-blush-50 p-8">
-                <p className="font-body text-xs uppercase tracking-[0.25em] text-accent">
-                  {group.label}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
+      <section className="px-6 py-14 md:px-10 md:py-18">
+        <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2">
+          <div>
+            <h2 className={heading}>What I use</h2>
+            {toolGroups.map((group) => (
+              <div key={group.label} className="mt-7">
+                <h3 className="font-body text-sm font-semibold text-ink-muted">{group.label}</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="border border-blush-300 px-3 py-1 font-body text-xs text-ink-muted"
+                      className="rounded-full bg-blush-200 px-4 py-1.5 font-body text-sm font-medium text-ink"
                     >
                       {item}
                     </li>
@@ -364,64 +210,70 @@ export default function AboutPage() {
                 </ul>
               </div>
             ))}
-            <div className="bg-blush-50 p-8 md:col-span-2">
-              <p className="font-body text-xs uppercase tracking-[0.25em] text-accent">
-                Languages
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {skills.languages.map((language) => (
-                  <li
-                    key={language.name}
-                    className="border border-blush-300 px-3 py-1 font-body text-xs text-ink-muted"
+            <h3 className="mt-7 font-body text-sm font-semibold text-ink-muted">I speak</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {skills.languages.map((language) => (
+                <li
+                  key={language.name}
+                  className="rounded-2xl rounded-bl-sm bg-butter-400 px-4 py-1.5 font-body text-sm font-medium text-ink"
+                >
+                  {language.name}
+                  {language.level ? `, ${language.level.toLowerCase()}` : ""}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={heading}>Awards</h2>
+            <ul className="mt-7 space-y-5">
+              {awards.map((award) => (
+                <li key={award.title}>
+                  <h3 className="font-display text-xl font-semibold leading-tight text-ink">
+                    {award.title}
+                  </h3>
+                  <p className="mt-1 font-body text-sm text-ink-muted">{award.detail}</p>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-9 font-body text-sm font-semibold text-ink-muted">Certificates</h3>
+            <ul className="mt-3 space-y-2">
+              {certificates.map((certificate) => (
+                <li key={certificate.title} className="font-body text-sm text-ink">
+                  <a
+                    href={certificate.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-blush-400 decoration-2 underline-offset-4 transition-colors hover:text-accent"
                   >
-                    {language.name}
-                    {language.level ? ` · ${language.level}` : ""}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                    {certificate.title}, {certificate.issuer} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {news.length > 0 && (
-        <section className="px-6 py-20 md:px-10 md:py-28">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-12">
-              <p className="font-body text-xs uppercase tracking-[0.3em] text-accent">
-                News & updates
-              </p>
-              <h2 className="mt-4 font-display text-4xl font-light text-ink md:text-5xl">
-                Latest
-              </h2>
-            </div>
-            <div>
-              {news.map((item) => (
-                <NewsCard key={item.date + item.title} item={item} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="border-t border-blush-200 px-6 py-16 md:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
-          <p className="font-display text-2xl font-light text-ink md:text-3xl">
+      <section className="px-6 pb-20 md:px-10 md:pb-28">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 rounded-[2rem] bg-butter-400 px-6 py-10 text-center md:flex-row md:justify-between md:px-12 md:text-left">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink">
             Want to collaborate?
-          </p>
-          <div className="flex gap-4">
+          </h2>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <a
+              href="/cv.md"
+              download
+              className="font-body text-base font-semibold text-ink underline decoration-2 underline-offset-4 transition-colors hover:text-accent"
+            >
+              Download my CV
+            </a>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="bg-ink px-8 py-3 font-body text-xs uppercase tracking-[0.2em] text-white transition-all hover:bg-accent"
+              className="rounded-full bg-ink px-7 py-3 font-body text-base font-semibold text-white transition-colors hover:bg-accent"
             >
-              Email Me
+              Email me
             </a>
-            <Link
-              href="/#publications"
-              className="border border-ink/20 px-8 py-3 font-body text-xs uppercase tracking-[0.2em] text-ink transition-all hover:border-accent hover:text-accent"
-            >
-              View Publications
-            </Link>
           </div>
         </div>
       </section>

@@ -10,7 +10,7 @@ export function Marquee() {
         {repeated.map((item, i) => (
           <span
             key={`${item}-${i}`}
-            className="mx-8 font-body text-xs uppercase tracking-[0.3em] text-ink-muted"
+            className="mx-8 font-body text-sm text-ink-muted"
           >
             {item}
             <span className="mx-8 text-accent">✦</span>

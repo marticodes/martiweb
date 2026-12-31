@@ -1,28 +1,21 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Syne, IBM_Plex_Mono } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/data/content";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+// Headings. To try another font, swap this import and call.
+const displayFont = Gabarito({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-cormorant",
+  variable: "--font-heading",
   display: "swap",
 });
 
-const syne = Syne({
+// Everything else.
+const bodyFont = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-text",
   display: "swap",
 });
 
@@ -39,7 +32,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${syne.variable} ${ibmPlexMono.variable}`}
+      className={`${displayFont.variable} ${bodyFont.variable}`}
     >
       <body className="min-h-screen">
         <Navigation />

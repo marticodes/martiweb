@@ -32,16 +32,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
           <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8">
             <div className="flex items-start justify-between">
-              <span className="font-mono text-xs tracking-wider text-ink/50">
+              <span className="font-body text-xs text-ink/50">
                 {String(index + 1).padStart(2, "0")}
               </span>
             </div>
 
             <div>
-              <h3 className="font-display text-3xl font-light leading-tight text-ink md:text-4xl lg:text-5xl">
+              <h3 className="font-display text-3xl font-semibold tracking-tight leading-tight text-ink md:text-4xl lg:text-5xl">
                 {project.title}
               </h3>
-              <p className="mt-2 font-body text-sm italic text-ink-muted">
+              <p className="mt-2 font-body text-sm text-ink-muted">
                 {project.subtitle}
               </p>
             </div>
@@ -54,7 +54,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           {project.tech.map((tag) => (
             <span
               key={tag}
-              className="border border-blush-300 px-3 py-1 font-mono text-xs uppercase tracking-wider text-ink-muted"
+              className="rounded-full border border-blush-300 px-3 py-1 font-body text-sm text-ink-muted"
             >
               {tag}
             </span>
@@ -66,7 +66,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </p>
 
         <div className="mt-4 flex items-center gap-2">
-          <span className="font-body text-xs uppercase tracking-[0.2em] text-accent transition-all group-hover:tracking-[0.3em]">
+          <span className="font-body text-sm text-accent transition-all">
             View Project
           </span>
           <span className="inline-block transition-transform group-hover:translate-x-2">

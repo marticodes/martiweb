@@ -6,10 +6,10 @@ export function Footer() {
 
   return (
     <footer className="border-t border-blush-200 bg-blush-50">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10">
+      <div className="mx-auto max-w-[85rem] px-6 py-16 md:px-10">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
-            <p className="font-display text-3xl font-light text-ink">
+            <p className="font-display text-3xl font-semibold tracking-tight text-ink">
               {siteConfig.name}
               <span className="text-accent">.</span>
             </p>
@@ -19,7 +19,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="font-body text-xs uppercase tracking-[0.25em] text-ink-light">
+            <p className="font-body text-sm text-ink-light">
               Connect
             </p>
             <ul className="mt-4 space-y-2">
@@ -47,7 +47,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="font-body text-xs uppercase tracking-[0.25em] text-ink-light">
+            <p className="font-body text-sm text-ink-light">
               Navigate
             </p>
             <ul className="mt-4 space-y-2">
@@ -72,10 +72,10 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-blush-200 pt-8 md:flex-row md:items-center">
-          <p className="font-mono text-xs text-ink-light">
+          <p className="font-body text-sm text-ink-light">
             © {year} {siteConfig.fullName}. Crafted with curiosity.
           </p>
-          <p className="font-body text-xs italic text-ink-light">
+          <p className="font-body text-sm text-ink-light">
             {siteConfig.institution}
           </p>
         </div>
