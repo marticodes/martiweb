@@ -22,6 +22,8 @@ const bodyFont = Figtree({
 export const metadata: Metadata = {
   title: `${siteConfig.fullName} — ${siteConfig.title}`,
   description: siteConfig.tagline,
+  // Keep the GitHub Pages test site out of search results.
+  ...(process.env.GITHUB_PAGES === "true" && { robots: { index: false } }),
 };
 
 export default function RootLayout({

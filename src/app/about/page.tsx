@@ -18,6 +18,9 @@ export const metadata = {
   description: `Learn more about ${siteConfig.fullName}, ${siteConfig.title}.`,
 };
 
+/** Set in next.config.ts when the site lives in a subfolder. */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const heading =
   "font-display text-3xl font-semibold leading-none tracking-tight text-ink md:text-4xl";
 
@@ -87,7 +90,7 @@ export default function AboutPage() {
           <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full border-[6px] border-white md:h-52 md:w-52">
             {/* Zoomed in on the face and the plush */}
             <Image
-              src="/20260215_150454.jpg"
+              src={`${basePath}/martina-graduation.jpg`}
               alt="Martina in a graduation gown at KAIST, holding up a plush mascot"
               fill
               priority
@@ -262,7 +265,7 @@ export default function AboutPage() {
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <a
-              href="/cv.md"
+              href={`${basePath}/cv.md`}
               download
               className="font-body text-base font-semibold text-ink underline decoration-2 underline-offset-4 transition-colors hover:text-accent"
             >
