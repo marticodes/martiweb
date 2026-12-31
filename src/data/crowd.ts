@@ -11,6 +11,13 @@ export interface Topic {
   /** Said by the moderator, the one with the star badge. */
   moderator: string[];
   reactions: string[];
+  /**
+   * If set, the four characters perform one of these instead, one line each
+   * from left to right (the moderator is last). Used in this order.
+   */
+  skits?: [string, string, string, string][];
+  /** Sends cats across the screen. */
+  cats?: boolean;
 }
 
 /** Order matters: topics higher up win. */
@@ -25,6 +32,33 @@ export const topics: Topic[] = [
     replies: ["I'm glad you're here", "please talk to someone", "you matter"],
     moderator: ["you're not alone"],
     reactions: ["💛"],
+  },
+  {
+    // A surprise for Bami. The phrases mention Martina, "her" or "you" so that
+    // other visitors talking about their own friends don't set it off.
+    name: "bami",
+    words: [
+      "bami", "ma ti na", "mati na", "ma tina", "matina",
+      "martina love me", "martina loves me", "martina like me", "martina likes me",
+      "martina miss me", "martina misses me", "martina hate me", "martina hates me",
+      "she love me", "she loves me", "she like me", "she miss me", "she misses me",
+      "do you love me", "do you miss me", "love me martina",
+      "her best friend", "your best friend", "martinas best friend", "martina best friend",
+      "best friend of martina", "best friends with martina", "martinas favorite", "her favorite",
+      "her bestie", "your bestie", "martinas bestie",
+    ],
+    replies: [],
+    moderator: [],
+    reactions: ["🙀", "🐾", "😻", "🐈"],
+    cats: true,
+    skits: [
+      ["oh no. it's Bami", "quick, hide the cats!", "too late, they smell her", "Bami, control your army"],
+      ["does Martina love Bami?", "the cats took a vote", "4 meows, 1 hiss", "the hiss wants a recount"],
+      ["Bami, this is a lab!", "the cats peer-reviewed you", "verdict: more treats", "major revisions, Bami"],
+      ["she's here for Martina", "no, she's here for the cats", "one's already in her bag", "Bami. Return the cat."],
+      ["best friend test, Bami!", "Martina or a kitten?", "she hesitated!!", "we all saw that, Bami"],
+      ["Bami, it's bedtime", "the cats were asleep", "WERE", "look what you did, Bami"],
+    ],
   },
   {
     name: "rude",

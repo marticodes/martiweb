@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CatOnBox, CatParade } from "@/components/Cats";
 import { Critter, critterLooks } from "@/components/Critter";
 import { MiniMe } from "@/components/MiniMe";
 import { news, siteConfig } from "@/data/content";
@@ -35,6 +36,7 @@ interface Post {
   id: number;
   text: string;
   replies: string[];
+  cats: boolean;
 }
 
 export function CrowdHero() {
@@ -46,6 +48,7 @@ export function CrowdHero() {
   const nodes = useRef<(HTMLDivElement | null)[]>([]);
   const activePost = useRef(false);
   const timers = useRef<number[]>([]);
+  const skitCount = useRef(0);
   const recentLines = useRef<string[]>([]);
 
   const [ready, setReady] = useState(false);
@@ -106,7 +109,7 @@ export function CrowdHero() {
       } else {
         const row = Math.min(box.width - 40, 1040);
         homes = looks.map((_, i) => ({ x: center + ((i + 0.5) / 4 - 0.5) * row, y: floor }));
-        const close = Math.min(row, 860);
+        const close = Math.min(row, 980);
         gathering = looks.map((_, i) => ({ x: center + ((i + 0.5) / 4 - 0.5) * close, y: floor }));
       }
       if (postRef.current) postRef.current.style.top = `${area.postY}px`;
@@ -225,10 +228,11 @@ export function CrowdHero() {
   const publish = useCallback((text: string) => {
     const topic = findTopic(text);
     const recent = recentLines.current;
-    const replies = [
-      ...pickLines(topic.replies, 3, recent),
-      ...pickLines(topic.moderator, 1, recent),
-    ];
+    const skits = topic.skits;
+    const replies: string[] = skits
+      ? skits[skitCount.current % skits.length]
+      : [...pickLines(topic.replies, 3, recent), ...pickLines(topic.moderator, 1, recent)];
+    if (skits) skitCount.current += 1;
     const reactions = pickLines(topic.reactions, topic.reactions.length, []);
 
     timers.current.forEach((id) => window.clearTimeout(id));
@@ -238,16 +242,16 @@ export function CrowdHero() {
 
     activePost.current = true;
     setBubbles({});
-    setPost({ id: Date.now(), text, replies });
+    setPost({ id: Date.now(), text, replies, cats: Boolean(topic.cats) });
 
     // First an emoji, then something to say.
     looks.forEach((_, i) => {
       later(350 + i * 150, () =>
         setBubbles((b) => ({ ...b, [i]: reactions[i % reactions.length] }))
       );
-      later(1500 + i * 800, () => setBubbles((b) => ({ ...b, [i]: replies[i] })));
+      later(1500 + i * (skits ? 1300 : 800), () => setBubbles((b) => ({ ...b, [i]: replies[i] })));
     });
-    later(9500, () => {
+    later(skits ? 13000 : 9500, () => {
       activePost.current = false;
       setPost(null);
       setBubbles({});
@@ -340,7 +344,7 @@ export function CrowdHero() {
             >
               <div className="absolute bottom-full left-1/2 mb-1 flex w-0 items-end justify-center">
                 {bubbles[i] && (
-                  <span key={bubbles[i]} data-bubble className={`${bubble} font-semibold`}>
+                  <span key={bubbles[i]} data-bubble className={`${bubble} text-balance font-semibold`}>
                     {bubbles[i]}
                   </span>
                 )}
@@ -376,7 +380,8 @@ export function CrowdHero() {
         {post ? `You posted: ${post.text}. The crowd replied: ${post.replies.join("; ")}.` : ""}
       </p>
 
-      <div ref={composerRef} className="relative z-20 mt-64 w-full max-w-md md:mt-56 lg:mt-44">
+      <div ref={composerRef} className="relative z-20 mt-68 w-full max-w-md md:mt-58 lg:mt-49">
+        {post?.cats && <CatOnBox key={post.id} />}
         <form
           onSubmit={submit}
           className="flex items-center gap-2 rounded-full bg-white p-1.5 pl-5 shadow-[0_8px_24px_rgba(156,63,92,0.14)] focus-within:ring-3 focus-within:ring-accent"
@@ -396,7 +401,7 @@ export function CrowdHero() {
             Post
           </button>
         </form>
-        <div className="mt-2.5 flex flex-wrap justify-center gap-2 md:-mx-10">
+        <div className={`mt-2.5 flex flex-wrap justify-center gap-2 md:-mx-10 ${post?.cats ? "invisible" : ""}`}>
           {suggestedPosts[suggestionSet].map((suggestion, i) => (
             <button
               key={suggestion}
@@ -412,6 +417,8 @@ export function CrowdHero() {
           ))}
         </div>
       </div>
+
+      {post?.cats && <CatParade key={post.id} />}
     </section>
   );
 }

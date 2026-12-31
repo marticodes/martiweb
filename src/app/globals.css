@@ -271,3 +271,55 @@
     transform: translateX(-50%) rotate(45deg);
   }
 }
+
+/* Cats, for a certain visitor */
+@keyframes cat-walk {
+  from {
+    transform: translateX(-6rem);
+  }
+  to {
+    transform: translateX(calc(100vw + 1rem));
+  }
+}
+
+@keyframes cat-step {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes cat-tail {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+.cat-walk {
+  animation: cat-walk 8s linear both;
+}
+
+.cat-walk-left {
+  animation-direction: reverse;
+}
+
+.cat-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: cat-step 0.32s ease-in-out infinite alternate;
+}
+
+.cat-leg-back {
+  animation-direction: alternate-reverse;
+}
+
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 80% 100%;
+  animation: cat-tail 0.8s ease-in-out infinite alternate;
+}
